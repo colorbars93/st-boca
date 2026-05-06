@@ -1,0 +1,214 @@
+
+<style>
+  :root {
+    --st-blue: #185FA5;
+    --st-blue-light: #E6F1FB;
+    --st-blue-mid: #378ADD;
+    --st-blue-dark: #0C447C;
+    --st-yellow: #EF9F27;
+    --st-yellow-light: #FAEEDA;
+    --st-yellow-dark: #854F0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, sans-serif); }
+  .page { padding: 2rem 1.5rem; max-width: 700px; }
+  .hero { background: var(--st-blue); border-radius: var(--border-radius-lg, 12px); padding: 2rem; margin-bottom: 1.5rem; }
+  .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #85B7EB; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .hero-title { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 0.5rem; }
+  .hero-sub { font-size: 14px; color: #B5D4F4; line-height: 1.6; }
+  .yellow-bar { height: 4px; background: var(--st-yellow); border-radius: 2px; margin: 1.25rem 0 0; width: 48px; }
+  .section { margin-bottom: 1.5rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--st-blue); text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--color-border-tertiary, #e5e5e5); }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg, 12px); padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem; }
+  .icon-dot { width: 32px; height: 32px; border-radius: 8px; background: var(--st-blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon-dot i { font-size: 16px; color: var(--st-blue); }
+  .icon-dot.yellow { background: var(--st-yellow-light); }
+  .icon-dot.yellow i { color: var(--st-yellow-dark); }
+  .card-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .card-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .tag-blue { background: var(--st-blue-light); color: var(--st-blue-dark); }
+  .tag-yellow { background: var(--st-yellow-light); color: var(--st-yellow-dark); }
+  .member-row { display: flex; align-items: center; gap: 10px; padding: 0.5rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .member-row:last-child { border-bottom: none; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--st-blue); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: #fff; flex-shrink: 0; }
+  .avatar.yellow { background: var(--st-yellow); color: var(--st-yellow-dark); }
+  .member-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .member-role { font-size: 12px; color: var(--color-text-secondary); }
+  .project-row { display: flex; gap: 10px; padding: 0.6rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+  .project-row:last-child { border-bottom: none; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--st-yellow); margin-top: 5px; flex-shrink: 0; }
+  .project-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .project-desc { font-size: 12px; color: var(--color-text-secondary); }
+  .event-row { display: flex; gap: 12px; padding: 0.6rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start; }
+  .event-row:last-child { border-bottom: none; }
+  .event-date { min-width: 48px; text-align: center; background: var(--st-blue-light); border-radius: 8px; padding: 4px; }
+  .event-month { font-size: 9px; font-weight: 500; color: var(--st-blue-dark); text-transform: uppercase; }
+  .event-day { font-size: 18px; font-weight: 500; color: var(--st-blue); line-height: 1.1; }
+  .event-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .event-detail { font-size: 12px; color: var(--color-text-secondary); }
+  .link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .link-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md, 8px); padding: 0.6rem 0.75rem; display: flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; }
+  .link-card i { font-size: 16px; color: var(--st-blue); }
+  .link-card span { font-size: 12px; color: var(--color-text-primary); font-weight: 500; }
+  .win-pill { display: flex; align-items: flex-start; gap: 8px; padding: 0.5rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .win-pill:last-child { border-bottom: none; }
+  .win-icon { font-size: 14px; color: var(--st-yellow); margin-top: 1px; }
+  .win-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .resource-row { display: flex; align-items: center; gap: 10px; padding: 0.5rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); text-decoration: none; }
+  .resource-row:last-child { border-bottom: none; }
+  .resource-row i { font-size: 16px; color: var(--st-blue-mid); flex-shrink: 0; }
+  .resource-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .resource-sub { font-size: 11px; color: var(--color-text-secondary); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } .link-grid { grid-template-columns: 1fr 1fr; } }
+  .steps-list { counter-reset: steps; }
+  .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 0.5rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .step-row:last-child { border-bottom: none; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--st-blue); color: #fff; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Strong Towns — Boca Raton Chapter</div>
+    <div class="hero-title">Welcome to our Teamspace</div>
+    <div class="hero-sub">We're a local volunteer chapter working to make Boca Raton more financially resilient, walkable, and built for people — not just cars. We believe Boca's long-term prosperity depends on strong neighborhoods, mixed-use streets, and incremental growth that pays for itself.</div>
+    <div class="yellow-bar"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><i class="ti ti-users" aria-hidden="true"></i> Who we are</div>
+    <div class="card">
+      <div class="member-row">
+        <div class="avatar">CL</div>
+        <div><div class="member-name">[Chapter Lead]</div><div class="member-role">Strategy &amp; partnerships</div></div>
+        <div class="tag tag-blue" style="margin-left:auto">Lead</div>
+      </div>
+      <div class="member-row">
+        <div class="avatar yellow">EC</div>
+        <div><div class="member-name">[Events Coordinator]</div><div class="member-role">Meetups &amp; public outreach</div></div>
+        <div class="tag tag-yellow" style="margin-left:auto">Events</div>
+      </div>
+      <div class="member-row">
+        <div class="avatar">SM</div>
+        <div><div class="member-name">[Social Media Lead]</div><div class="member-role">Instagram, Facebook, content</div></div>
+        <div class="tag tag-blue" style="margin-left:auto">Media</div>
+      </div>
+      <div class="member-row">
+        <div class="avatar yellow">PW</div>
+        <div><div class="member-name">[Policy Watcher]</div><div class="member-role">City council, planning board</div></div>
+        <div class="tag tag-yellow" style="margin-left:auto">Policy</div>
+      </div>
+      <div class="member-row">
+        <div class="avatar">ML</div>
+        <div><div class="member-name">[Member-at-Large]</div><div class="member-role">General support</div></div>
+        <div class="tag tag-blue" style="margin-left:auto">General</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section">
+      <div class="section-label"><i class="ti ti-clipboard-list" aria-hidden="true"></i> What we're working on</div>
+      <div class="card">
+        <div class="project-row">
+          <div class="status-dot"></div>
+          <div><div class="project-name">Downtown Transit Corridor</div><div class="project-desc">Monitoring Federal Hwy redesign for pedestrian-friendly design. Attending planning meetings.</div></div>
+        </div>
+        <div class="project-row">
+          <div class="status-dot"></div>
+          <div><div class="project-name">Walkability Audit</div><div class="project-desc">Mapping unsafe pedestrian conditions near Palmetto Park Rd. Data collection phase.</div></div>
+        </div>
+        <div class="project-row">
+          <div class="status-dot"></div>
+          <div><div class="project-name">Community Awareness</div><div class="project-desc">Growing local audience through social media and tabling. Ongoing.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><i class="ti ti-calendar" aria-hidden="true"></i> Upcoming events</div>
+      <div class="card">
+        <div class="event-row">
+          <div class="event-date"><div class="event-month">Jun</div><div class="event-day">3</div></div>
+          <div><div class="event-title">Monthly Team Meeting</div><div class="event-detail">7:00 PM · Zoom</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-month">TBD</div><div class="event-day">—</div></div>
+          <div><div class="event-title">Walk Audit: Palmetto Park</div><div class="event-detail">Sign up in #events</div></div>
+        </div>
+        <div class="event-row">
+          <div class="event-date"><div class="event-month">May</div><div class="event-day">13</div></div>
+          <div><div class="event-title">City Council Watch</div><div class="event-detail">Boca Raton City Hall</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><i class="ti ti-link" aria-hidden="true"></i> Quick links</div>
+    <div class="link-grid">
+      <a class="link-card" href="https://www.strongtowns.org" target="_blank"><i class="ti ti-world" aria-hidden="true"></i><span>Strong Towns</span></a>
+      <a class="link-card" href="#"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Group Chat</span></a>
+      <a class="link-card" href="#"><i class="ti ti-brand-instagram" aria-hidden="true"></i><span>Instagram</span></a>
+      <a class="link-card" href="https://www.myboca.us" target="_blank"><i class="ti ti-building" aria-hidden="true"></i><span>Boca Planning</span></a>
+      <a class="link-card" href="#"><i class="ti ti-folder" aria-hidden="true"></i><span>Google Drive</span></a>
+      <a class="link-card" href="https://bocaratontribune.com" target="_blank"><i class="ti ti-news" aria-hidden="true"></i><span>Boca Tribune</span></a>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section">
+      <div class="section-label"><i class="ti ti-hand-click" aria-hidden="true"></i> How to get involved</div>
+      <div class="card">
+        <div class="steps-list">
+          <div class="step-row"><div class="step-num">1</div><div class="step-text">Introduce yourself in the group chat</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text">Come to our next monthly meeting — no experience needed</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text">Pick a focus: events, policy, social media, or just showing up</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-text">Reach out to the chapter lead with any questions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><i class="ti ti-trophy" aria-hidden="true"></i> Recent wins</div>
+      <div class="card">
+        <div class="win-pill"><i class="ti ti-star win-icon" aria-hidden="true"></i><div class="win-text">Submitted public comment on Federal Hwy corridor redesign</div></div>
+        <div class="win-pill"><i class="ti ti-star win-icon" aria-hidden="true"></i><div class="win-text">Reached 200 followers on Instagram</div></div>
+        <div class="win-pill"><i class="ti ti-star win-icon" aria-hidden="true"></i><div class="win-text">Welcomed 3 new members this month</div></div>
+        <div class="win-pill"><i class="ti ti-star win-icon" aria-hidden="true"></i><div class="win-text">Tabled at the Boca Raton Green Market for the first time</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><i class="ti ti-book" aria-hidden="true"></i> Resources &amp; reading</div>
+    <div class="card">
+      <a class="resource-row" href="https://www.strongtowns.org/the-growth-ponzi-scheme" target="_blank">
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+        <div><div class="resource-title">The Growth Ponzi Scheme</div><div class="resource-sub">Strong Towns · Essential reading for new members</div></div>
+      </a>
+      <a class="resource-row" href="#" target="_blank">
+        <i class="ti ti-file-text" aria-hidden="true"></i>
+        <div><div class="resource-title">Boca Raton Comprehensive Plan</div><div class="resource-sub">City of Boca Raton · Long-term development blueprint</div></div>
+      </a>
+      <a class="resource-row" href="#" target="_blank">
+        <i class="ti ti-walk" aria-hidden="true"></i>
+        <div><div class="resource-title">FDOT Pedestrian Safety Reports</div><div class="resource-sub">Local data on walkability gaps</div></div>
+      </a>
+      <a class="resource-row" href="https://www.strongtowns.org" target="_blank">
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+        <div><div class="resource-title">Confessions of a Recovering Engineer</div><div class="resource-sub">Chuck Marohn · On road design philosophy</div></div>
+      </a>
+      <a class="resource-row" href="https://www.strongtowns.org" target="_blank">
+        <i class="ti ti-book" aria-hidden="true"></i>
+        <div><div class="resource-title">Strong Towns (the book)</div><div class="resource-sub">Chuck Marohn · The movement in full</div></div>
+      </a>
+    </div>
+  </div>
+
+</div>
